@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif"><title>Replica domain controllers in Azure</title><desc>Existing on-premises domain controllers replicate with new Azure domain controllers over VPN or ExpressRoute. A deployment tool uses Key Vault credentials to create the VMs, then a DSC script promotes them.</desc>
+<rect x="0" y="0" width="1200" height="640" rx="16" fill="#F8FAFC" stroke="none" stroke-width="2" />
+<rect x="24" y="24" width="352" height="400" rx="12" fill="#EEF2F6" stroke="#94A3B8" stroke-width="2" />
+<text x="44" y="58" font-size="22" fill="#0F172A" font-weight="700" text-anchor="start">On-premises</text>
+<rect x="512" y="24" width="664" height="400" rx="12" fill="#E8F2FC" stroke="#0F6CBD" stroke-width="2" />
+<text x="532" y="58" font-size="22" fill="#0F172A" font-weight="700" text-anchor="start">Azure</text>
+<rect x="528" y="72" width="632" height="336" rx="12" fill="#F5FAFF" stroke="#0F6CBD" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="546" y="100" font-size="18" fill="#0F6CBD" font-weight="700" text-anchor="start">Existing VNet</text>
+<rect x="716" y="88" width="428" height="304" rx="12" fill="#E3F4EE" stroke="#0E7A5F" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="734" y="117" font-size="18" fill="#0E7A5F" font-weight="700" text-anchor="start">New: Availability Set or Zones</text>
+<path d="M206 240H702" stroke="#0F6CBD" stroke-width="6" fill="none" />
+<path d="M716 240l-18 -11v22z" fill="#0F6CBD"/>
+<path d="M192 240l18 -11v22z" fill="#0F6CBD"/>
+<text x="444" y="194" font-size="17" fill="#0F6CBD" font-weight="700" text-anchor="middle">VPN or</text>
+<text x="444" y="216" font-size="17" fill="#0F6CBD" font-weight="700" text-anchor="middle">ExpressRoute</text>
+<text x="444" y="274" font-size="16" fill="#0E7A5F" font-weight="700" text-anchor="middle">AD replication</text>
+<text x="444" y="296" font-size="16" fill="#0E7A5F" font-weight="400" text-anchor="middle">both ways</text>
+<rect x="40" y="110" width="150" height="210" rx="12" fill="#fff" stroke="#475569" stroke-width="2" />
+<rect x="94" y="150" width="42" height="12" rx="3" fill="#475569" stroke="none" stroke-width="2" />
+<circle cx="128" cy="156" r="2.5" fill="#fff"/>
+<rect x="94" y="165" width="42" height="12" rx="3" fill="#475569" stroke="none" stroke-width="2" />
+<circle cx="128" cy="171" r="2.5" fill="#fff"/>
+<rect x="94" y="180" width="42" height="12" rx="3" fill="#475569" stroke="none" stroke-width="2" />
+<circle cx="128" cy="186" r="2.5" fill="#fff"/>
+<text x="115" y="230" font-size="18" fill="#0F172A" font-weight="700" text-anchor="middle">Existing DCs</text>
+<text x="115" y="258" font-size="16" fill="#334155" font-weight="400" text-anchor="middle">AD DS, DNS</text>
+<rect x="232" y="190" width="128" height="100" rx="12" fill="#fff" stroke="#475569" stroke-width="2" />
+<text x="296" y="234" font-size="17" fill="#0F172A" font-weight="700" text-anchor="middle">VPN device</text>
+<text x="296" y="258" font-size="16" fill="#334155" font-weight="400" text-anchor="middle">or router</text>
+<path d="M115 320V348" stroke="#475569" stroke-width="3" fill="none" />
+<rect x="40" y="348" width="320" height="60" rx="12" fill="#fff" stroke="#475569" stroke-width="2" />
+<text x="56" y="373" font-size="17" fill="#0F172A" font-weight="700" text-anchor="start">AD Sites and Services</text>
+<text x="56" y="396" font-size="16" fill="#334155" font-weight="400" text-anchor="start">Maps the Azure subnet to a site</text>
+<rect x="544" y="190" width="130" height="100" rx="12" fill="#fff" stroke="#0F6CBD" stroke-width="2" />
+<text x="609" y="234" font-size="17" fill="#0F172A" font-weight="700" text-anchor="middle">Gateway</text>
+<text x="609" y="258" font-size="16" fill="#334155" font-weight="400" text-anchor="middle">VNet or hub</text>
+<rect x="732" y="134" width="396" height="112" rx="12" fill="#fff" stroke="#0E7A5F" stroke-width="2" />
+<rect x="750" y="168" width="42" height="12" rx="3" fill="#0E7A5F" stroke="none" stroke-width="2" />
+<circle cx="784" cy="174" r="2.5" fill="#fff"/>
+<rect x="750" y="183" width="42" height="12" rx="3" fill="#0E7A5F" stroke="none" stroke-width="2" />
+<circle cx="784" cy="189" r="2.5" fill="#fff"/>
+<rect x="750" y="198" width="42" height="12" rx="3" fill="#0E7A5F" stroke="none" stroke-width="2" />
+<circle cx="784" cy="204" r="2.5" fill="#fff"/>
+<text x="812" y="168" font-size="20" fill="#0F172A" font-weight="700" text-anchor="start">azdc01</text>
+<text x="812" y="196" font-size="16" fill="#334155" font-weight="400" text-anchor="start">AD DS, DNS, Global Catalog</text>
+<text x="812" y="222" font-size="16" fill="#334155" font-weight="400" text-anchor="start">Static IP, dedicated AD data disk</text>
+<rect x="732" y="258" width="396" height="112" rx="12" fill="#fff" stroke="#0E7A5F" stroke-width="2" />
+<rect x="750" y="292" width="42" height="12" rx="3" fill="#0E7A5F" stroke="none" stroke-width="2" />
+<circle cx="784" cy="298" r="2.5" fill="#fff"/>
+<rect x="750" y="307" width="42" height="12" rx="3" fill="#0E7A5F" stroke="none" stroke-width="2" />
+<circle cx="784" cy="313" r="2.5" fill="#fff"/>
+<rect x="750" y="322" width="42" height="12" rx="3" fill="#0E7A5F" stroke="none" stroke-width="2" />
+<circle cx="784" cy="328" r="2.5" fill="#fff"/>
+<text x="812" y="292" font-size="20" fill="#0F172A" font-weight="700" text-anchor="start">azdc02</text>
+<text x="812" y="320" font-size="16" fill="#334155" font-weight="400" text-anchor="start">AD DS, DNS, Global Catalog</text>
+<text x="812" y="346" font-size="16" fill="#334155" font-weight="400" text-anchor="start">Static IP, dedicated AD data disk</text>
+<rect x="24" y="504" width="300" height="112" rx="12" fill="#fff" stroke="#94A3B8" stroke-width="2" />
+<text x="42" y="536" font-size="19" fill="#0F172A" font-weight="700" text-anchor="start">Key Vault</text>
+<text x="42" y="566" font-size="16" fill="#334155" font-weight="400" text-anchor="start">Local admin, domain admin,</text>
+<text x="42" y="590" font-size="16" fill="#334155" font-weight="400" text-anchor="start">DSRM passwords</text>
+<rect x="452" y="504" width="328" height="112" rx="12" fill="#fff" stroke="#94A3B8" stroke-width="2" />
+<text x="470" y="536" font-size="19" fill="#0F172A" font-weight="700" text-anchor="start">Deployment tool</text>
+<text x="470" y="566" font-size="16" fill="#334155" font-weight="400" text-anchor="start">ARM template, Bicep,</text>
+<text x="470" y="590" font-size="16" fill="#334155" font-weight="400" text-anchor="start">or Terraform</text>
+<rect x="848" y="504" width="328" height="112" rx="12" fill="#fff" stroke="#94A3B8" stroke-width="2" />
+<text x="866" y="536" font-size="19" fill="#0F172A" font-weight="700" text-anchor="start">DSC script source</text>
+<text x="866" y="566" font-size="16" fill="#334155" font-weight="400" text-anchor="start">GitHub (default)</text>
+<text x="866" y="590" font-size="16" fill="#334155" font-weight="400" text-anchor="start">or a storage account</text>
+<path d="M324 560H438" stroke="#475569" stroke-width="3" fill="none" />
+<path d="M452 560l-15 -9v18z" fill="#475569"/>
+<text x="386" y="546" font-size="16" fill="#475569" font-weight="700" text-anchor="middle">Credentials</text>
+<path d="M740 504V406" stroke="#0E7A5F" stroke-width="3" fill="none" />
+<path d="M740 392l-9 15h18z" fill="#0E7A5F"/>
+<text x="726" y="472" font-size="16" fill="#0E7A5F" font-weight="700" text-anchor="end">Creates the VMs</text>
+<path d="M960 504V406" stroke="#0E7A5F" stroke-width="3" fill="none" />
+<path d="M960 392l-9 15h18z" fill="#0E7A5F"/>
+<text x="974" y="472" font-size="16" fill="#0E7A5F" font-weight="700" text-anchor="start">Promotes each VM</text>
+</svg>

@@ -13,47 +13,7 @@ Extend an existing on-premises Active Directory domain into Azure with replica d
 
 ## Architecture
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "18px"}, "flowchart": {"nodeSpacing": 48, "rankSpacing": 64}}}%%
-flowchart TB
-  subgraph Deploy[Deployment tools: pick one]
-    direction LR
-    ArmTool[ARM template] ~~~ BicepTool[Bicep] ~~~ TfTool[Terraform]
-  end
-
-  ARM[Azure Resource Manager]
-  KeyVault[Key Vault<br/>Local admin, domain admin, DSRM]
-  Deploy --> ARM
-  Deploy -->|Read credentials| KeyVault
-
-  subgraph Source[DSC archive: pick one source]
-    direction LR
-    GitHub[Option A: GitHub<br/>Public raw URL, default] ~~~ Storage[Option B: Storage account<br/>Private container with SAS token]
-  end
-
-  subgraph Azure[Azure]
-    direction TB
-    VNet[Existing VNet and subnet<br/>Custom DNS points to on-premises DCs]
-    subgraph Target[Deployment resource group]
-      direction TB
-      NICs[Static-IP NICs<br/>one per supplied IP]
-      VMs[Generation 2 Trusted Launch VMs<br/>Availability Set or Zones<br/>Dedicated AD data disk]
-      DSC[DSC extension per VM]
-      ReplicaDCs[Replica domain controllers<br/>AD DS, DNS, Global Catalog]
-      NICs --> VMs --> DSC --> ReplicaDCs
-    end
-  end
-
-  ARM -->|Deploy| NICs
-  VNet --> NICs
-  DSC -->|Download promote-adds.zip| Source
-
-  subgraph OnPrem[On-premises environment]
-    AD[Existing AD DS forest<br/>DNS and AD Sites]
-  end
-  VNet <-->|Site-to-site VPN or ExpressRoute| AD
-  ReplicaDCs <-->|AD replication| AD
-```
+![Existing on-premises domain controllers replicate over VPN or ExpressRoute with new domain controllers in Azure. A deployment tool creates the VMs with credentials from Key Vault, then a DSC script promotes them.](architecture.svg)
 
 ## Background
 Most enterprises choose to extend their Active Directory Domain Services (ADDS) environment into Azure as part of their digital transformation. Many applications and server environments still rely upon legacy authentication methods like Kerberos for access. Rather than build out replica domain controllers in Azure manually, this repo automates both the build and configuration process to help speed up the process.
@@ -200,6 +160,7 @@ ARM/          ARM template, parameters, guide
 Bicep/        Bicep source, parameters, guide
 Terraform/    Terraform configuration, sample values, guide
 DSC/          DSC configuration, packaged archive, build script, staging scripts
+architecture.svg                 Architecture diagram for this README
 deploy.sh                        Azure CLI deployment for ARM or Bicep
 Deploy-AzureResourceGroup.ps1    PowerShell deployment for ARM or Bicep
 ```
