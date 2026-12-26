@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.47.16.16243",
-      "templateHash": "11213455645937195570"
+      "version": "0.50.24.23643",
+      "templateHash": "966606867647210916"
     }
   },
   "parameters": {
@@ -162,9 +162,9 @@
     },
     "_artifactsLocation": {
       "type": "string",
-      "defaultValue": "[deployment().properties.templateLink.uri]",
+      "defaultValue": "https://raw.githubusercontent.com/sbkuehn/replicaDcs/master/",
       "metadata": {
-        "description": "Base URI where the DSC folder is located, including a trailing slash"
+        "description": "Base URI of the location that contains DSC/promote-adds.zip, including a trailing slash. Defaults to this GitHub repo."
       }
     },
     "_artifactsLocationSasToken": {
