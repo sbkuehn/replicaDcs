@@ -82,8 +82,8 @@ param existingSubnetName string
 @description('Location of deployed resources')
 param location string = resourceGroup().location
 
-@description('Base URI where the DSC folder is located, including a trailing slash')
-param _artifactsLocation string = deployment().properties.templateLink.uri
+@description('Base URI of the location that contains DSC/promote-adds.zip, including a trailing slash. Defaults to this GitHub repo.')
+param _artifactsLocation string = 'https://raw.githubusercontent.com/sbkuehn/replicaDcs/master/'
 
 @description('SAS token to access _artifactsLocation, if required')
 @secure()

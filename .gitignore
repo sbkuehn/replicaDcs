@@ -1,0 +1,8 @@
+# Terraform state holds credentials in plain text, so none of these belong in Git.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+tfplan
+crash.log

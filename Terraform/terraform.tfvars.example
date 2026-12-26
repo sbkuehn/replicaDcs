@@ -1,0 +1,29 @@
+# Copy to terraform.tfvars, then replace these values with your own.
+
+subscription_id     = "00000000-0000-0000-0000-000000000000"
+resource_group_name = "az-ad"
+location            = "eastus"
+
+# Domain controllers
+dc_prefix    = "azdc"
+ip_addresses = ["10.1.1.29", "10.1.1.30"]
+
+# Existing network
+existing_vnet_name           = "az-hub-vnet"
+existing_vnet_resource_group = "az-hub"
+existing_subnet_name         = "az-hub-sub1"
+
+# Existing domain
+domain_name = "contoso.com"
+
+# Key Vault holding the credentials
+key_vault_name           = "<key-vault-name>"
+key_vault_resource_group = "<key-vault-resource-group>"
+
+# Recommended: use a separate DSRM password.
+# secret_names = {
+#   dsrm_password = "dsrm-pw"
+# }
+
+# Leave artifacts_location out of this file. Values here win over the environment
+# variables that the DSC staging scripts set for the storage account option.
