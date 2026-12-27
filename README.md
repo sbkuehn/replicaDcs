@@ -168,7 +168,7 @@ Deploy-AzureResourceGroup.ps1    PowerShell deployment for ARM or Bicep
 ## Making Changes
 - `Bicep/azuredeploy.bicep` is the source for the ARM template. After editing the file, regenerate the JSON with `az bicep build --file Bicep/azuredeploy.bicep --outfile ARM/azuredeploy.json`. Make the matching change in `Terraform/main.tf`.
 - The DSC extension does not download modules, so `DSC/promote-adds.zip` must contain the configuration script and every module it imports. After editing `DSC/promote-adds.ps1` or changing module versions, run `DSC/Build-DscArchive.ps1` and commit the rebuilt zip.
-- Microsoft [retires the DSC extension on March 31, 2028](https://learn.microsoft.com/azure/virtual-machines/extensions/dsc-windows). Promotion only runs once, so domain controllers built before then keep working. New deployments after that date will need another approach.
+- Microsoft [retires the DSC extension on March 31, 2028](https://learn.microsoft.com/azure/virtual-machines/extensions/dsc-windows). Domain controllers you've already promoted aren't affected, since promotion only runs once. For new deployments after that date, plan to replace the extension with a PowerShell script that calls `Install-ADDSDomainController` through [managed Run Command](https://learn.microsoft.com/azure/virtual-machines/windows/run-command-managed). Azure Machine Configuration is Microsoft's suggested replacement, but better suited to ongoing configuration checks than a one-time promotion.
 
 ## Blog Posts - IT Ops Talk (Microsoft Tech Community)
 1) https://skuehn.io/repldc1 - Introduction to Building a Replica Domain Controller ARM Template
